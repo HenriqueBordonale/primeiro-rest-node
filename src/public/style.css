@@ -1,0 +1,19 @@
+.divPai {
+  display: grid;
+  grid-template-rows: 1fr 1fr 3fr;
+  gap: 5px;
+  width: 100%;
+  height: 100vh;
+}
+.topo {
+  padding: 20px;
+  text-align: center;
+}
+.pesquisa {
+  margin-left: 15%;
+  margin-right: 15%;
+}
+.listaUsuarios {
+  margin-left: 25vh;
+  margin-right: 25vh;
+}
