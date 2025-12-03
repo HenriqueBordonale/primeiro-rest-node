@@ -3,16 +3,14 @@ const {
   listarUsuarios,
   listarUsuariosWithId,
   listarUsersWithUser,
-  primeiropost,
-  primeiroget,
+  listarUsersWithName,
 } = require("../controller/listarUsers");
 
 const router = express.Router();
 
 router.get("/usuarios", listarUsuarios);
-router.get("/usuarioId/:id", listarUsuariosWithId);
-router.get("/usuario/:user", listarUsersWithUser);
-router.get("/primeiroget", primeiroget);
-router.post("/primeiropost", primeiropost);
+router.get("/usuarios/id/:id", listarUsuariosWithId);
+router.get("/usuarios/user/:user", listarUsersWithUser);
+router.get("/usuarios/name/:name", listarUsersWithName);
 
 module.exports = router;
