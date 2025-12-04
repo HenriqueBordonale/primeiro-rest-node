@@ -50,9 +50,26 @@ const listarUsersWithName = async (req, res) => {
   }
 };
 
+const criarUser = async (req, res) => {
+  const { nome, usuario } = req.body;
+  try {
+    const [result] = await pool.query(
+      "INSERT INTO users (nome, usuario) VALUES (?, ?)",
+      [nome, usuario]
+    );
+    res
+      .status(201)
+      .json({ message: "Usuário criado com sucesso", id: result.insertId });
+  } catch (error) {
+    console.error("Erro ao criar usuário:", error);
+    res.status(500).json({ message: "Erro ao criar usuário" });
+  }
+};
+
 module.exports = {
   listarUsuarios,
   listarUsuariosWithId,
   listarUsersWithUser,
   listarUsersWithName,
+  criarUser,
 };
