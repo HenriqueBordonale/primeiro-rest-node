@@ -1,4 +1,4 @@
-import { montarUsuarios } from "./usuarios.js";
+import { montarUsuarios } from "./tabelaUsers.js";
 
 export async function buscarUser() {
   const txtPesquisa = document.getElementById("txtPesquisa");
@@ -30,7 +30,7 @@ async function buscarUsuarioNome(valorPesquisa) {
   }
 }
 
-async function buscarUsuarioId(valorPesquisa) {
+export async function buscarUsuarioId(valorPesquisa) {
   try {
     const res = await fetch(
       `http://10.1.21.23:3000/usuarios/id/${valorPesquisa}`
@@ -51,5 +51,21 @@ async function buscarUsuarioUsername(valorPesquisa) {
     return usuarios;
   } catch (err) {
     console.error("Erro ao buscar usuário:", err);
+  }
+}
+
+export async function excluirUsuario(id) {
+  try {
+    const res = await fetch(`http://10.1.21.23:3000/usuarios/${id}`, {
+      method: "DELETE",
+    });
+    if (res.ok) {
+      alert(`Usuário  excluído com sucesso!`);
+    } else {
+      alert(`Erro ao excluir usuário.`);
+    }
+  } catch (error) {
+    console.error("Erro ao excluir usuário:", error);
+    alert("Erro ao excluir usuário.");
   }
 }

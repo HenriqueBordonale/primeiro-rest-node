@@ -66,10 +66,31 @@ const criarUser = async (req, res) => {
   }
 };
 
+const excluirUser = async (req, res) => {
+  const { id } = req.params;
+  try {
+    const [user] = await pool.query("SELECT * FROM users WHERE codigo = ?", [
+      id,
+    ]);
+    if (user.length === 0) {
+      return res.status(404).json({ message: "Usuário não encontrado" });
+    }
+    const username = user[0].usuario;
+    await pool.query("DELETE FROM users WHERE codigo = ?", [id]);
+    res
+      .status(200)
+      .json({ message: `Usuário ${username} excluído com sucesso` });
+  } catch (error) {
+    console.error("Erro ao excluir usuário:", error);
+    res.status(500).json({ message: "Erro ao excluir usuário" });
+  }
+};
+
 module.exports = {
   listarUsuarios,
   listarUsuariosWithId,
   listarUsersWithUser,
   listarUsersWithName,
   criarUser,
+  excluirUser,
 };

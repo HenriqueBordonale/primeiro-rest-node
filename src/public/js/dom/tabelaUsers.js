@@ -17,6 +17,8 @@ export function montarUsuarios(lista) {
     btnExcluir.textContent = "Excluir";
     btnExcluir.className = "btn btn-danger me-2";
     btnExcluir.dataset.id = usuario.codigo;
+    btnExcluir.dataset.bsToggle = "modal";
+    btnExcluir.dataset.bsTarget = "#excluirUserModal";
     const btnEditar = document.createElement("button");
     btnEditar.textContent = "Editar";
     btnEditar.className = "btn btn-primary";
